@@ -1,0 +1,6 @@
+[Unit]
+Description=Bake clock + stats into desktop wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/deskclock-wallpaper.py
