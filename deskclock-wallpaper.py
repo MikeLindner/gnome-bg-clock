@@ -8,7 +8,7 @@ Alternates wp-a.png/wp-b.png so the URI change forces a GNOME reload.
 """
 import json
 import re
-import subprocess
+import subprocess  # nosec B404 -- fixed-argv calls to /usr/bin/gsettings only
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,6 +54,7 @@ OUTS = [CACHE / "wp-a.png", CACHE / "wp-b.png"]
 CPU_PREV = CACHE / "cpu_prev.json"
 
 SCHEMA = "org.gnome.desktop.background"
+GSETTINGS = "/usr/bin/gsettings"
 FONT_DIR = Path.home() / ".local/share/fonts/dseg"
 FONT_SANS = "/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf"
 FONT_SEG7 = FONT_DIR / "DSEG7Classic-Bold.ttf"
@@ -61,8 +62,8 @@ FONT_SEG14 = FONT_DIR / "DSEG14Classic-Regular.ttf"
 
 
 def gsettings(*args):
-    out = subprocess.run(
-        ["gsettings", *args], capture_output=True, text=True
+    out = subprocess.run(  # nosec B603 -- argv list, no shell, fixed binary
+        [GSETTINGS, *args], capture_output=True, text=True
     ).stdout.strip()
     return out.strip("'")
 

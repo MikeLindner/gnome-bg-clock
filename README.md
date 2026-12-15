@@ -7,6 +7,8 @@ extensions, no layer-shell hacks.
 
 Made for a spare monitor that mostly sits there showing the wallpaper.
 
+[![Security](https://github.com/MikeLindner/gnome-bg-clock/actions/workflows/security.yml/badge.svg)](https://github.com/MikeLindner/gnome-bg-clock/actions/workflows/security.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![style](https://img.shields.io/badge/style-LED%20segments-brightgreen)
 
 ```
@@ -95,6 +97,12 @@ Tweakables live at the top of `deskclock-wallpaper.py`:
 - `picture-options: stretched` puts the block bottom-right on *every* monitor.
 - Text glyphs are limited to what DSEG covers (digits, letters, `: - . / % °`),
   which is everything used here.
+
+## Security
+
+Every push runs **Bandit** (Python SAST), **ShellCheck**, **Gitleaks** and
+**CodeQL** via [`.github/workflows/security.yml`](.github/workflows/security.yml),
+plus Dependabot for deps and actions. See [SECURITY.md](SECURITY.md).
 
 ## License
 
